@@ -1,0 +1,13 @@
+﻿info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+2026-12-03T07:21:06.9388059+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=READY queue=lab-d-20261203-082058-3211da autoAck=False graceful=True taskSeconds=20
+2026-12-03T07:21:06.9410703+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=START id=D-20261203-082058-3211da-control redelivered=false
+2026-12-03T07:21:26.9399905+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=COMPLETE id=D-20261203-082058-3211da-control elapsedMs=19999
+2026-12-03T07:21:26.9402251+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=ACK_SENT id=D-20261203-082058-3211da-control
+2026-12-03T07:21:26.9408275+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=START id=D-20261203-082058-3211da-target redelivered=true
+2026-12-03T07:21:46.9390288+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=COMPLETE id=D-20261203-082058-3211da-target elapsedMs=19998
+2026-12-03T07:21:46.9392859+00:00 pod=order-worker-579fc69494-lzffb instance=32ce6a82 EVENT=ACK_SENT id=D-20261203-082058-3211da-target

@@ -1,0 +1,71 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                               MESSAGE
+17m         Normal    SuccessfulCreate    replicaset/rabbitmq-5dfdf99645       Created pod: rabbitmq-5dfdf99645-mb6z6
+17m         Normal    Scheduled           pod/rabbitmq-5dfdf99645-mb6z6        Successfully assigned graceful-shutdown/rabbitmq-5dfdf99645-mb6z6 to docker-desktop
+17m         Normal    Pulling             pod/rabbitmq-5dfdf99645-mb6z6        Pulling image "rabbitmq:4.2-management"
+17m         Normal    ScalingReplicaSet   deployment/rabbitmq                  Scaled up replica set rabbitmq-5dfdf99645 to 1
+17m         Normal    Pulled              pod/rabbitmq-5dfdf99645-mb6z6        Successfully pulled image "rabbitmq:4.2-management" in 4.551s (4.551s including waiting). Image size: 120830553 bytes.
+17m         Normal    Created             pod/rabbitmq-5dfdf99645-mb6z6        Created container rabbitmq
+17m         Normal    Started             pod/rabbitmq-5dfdf99645-mb6z6        Started container rabbitmq
+17m         Normal    ScalingReplicaSet   deployment/order-api                 Scaled up replica set order-api-65b8b74b55 to 1
+17m         Normal    SuccessfulCreate    replicaset/order-api-65b8b74b55      Created pod: order-api-65b8b74b55-dtvjj
+17m         Normal    Created             pod/order-api-65b8b74b55-dtvjj       Created container order-api
+17m         Normal    Pulled              pod/order-api-65b8b74b55-dtvjj       Container image "graceful-order-api:lab" already present on machine
+17m         Normal    Scheduled           pod/order-api-65b8b74b55-dtvjj       Successfully assigned graceful-shutdown/order-api-65b8b74b55-dtvjj to docker-desktop
+16m         Normal    Started             pod/order-api-65b8b74b55-dtvjj       Started container order-api
+16m         Normal    Scheduled           pod/order-worker-6bc4d55776-776qk    Successfully assigned graceful-shutdown/order-worker-6bc4d55776-776qk to docker-desktop
+16m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-6bc4d55776 to 1 from 0
+16m         Normal    SuccessfulCreate    replicaset/order-worker-6bc4d55776   Created pod: order-worker-6bc4d55776-776qk
+16m         Warning   Unhealthy           pod/order-worker-6bc4d55776-776qk    Readiness probe failed:
+16m         Normal    Started             pod/order-worker-6bc4d55776-776qk    Started container order-worker
+16m         Normal    Created             pod/order-worker-6bc4d55776-776qk    Created container order-worker
+16m         Normal    Pulled              pod/order-worker-6bc4d55776-776qk    Container image "graceful-order-worker:lab" already present on machine
+16m         Normal    SuccessfulCreate    replicaset/order-worker-74b878fd5b   Created pod: order-worker-74b878fd5b-ds9ms
+16m         Normal    Killing             pod/order-worker-6bc4d55776-776qk    Stopping container order-worker
+16m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-74b878fd5b to 1 from 0
+16m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-6bc4d55776 to 0 from 1
+16m         Normal    Scheduled           pod/order-worker-74b878fd5b-ds9ms    Successfully assigned graceful-shutdown/order-worker-74b878fd5b-ds9ms to docker-desktop
+16m         Normal    SuccessfulDelete    replicaset/order-worker-6bc4d55776   Deleted pod: order-worker-6bc4d55776-776qk
+16m         Normal    Created             pod/order-worker-74b878fd5b-ds9ms    Created container order-worker
+16m         Normal    Started             pod/order-worker-74b878fd5b-ds9ms    Started container order-worker
+16m         Normal    Pulled              pod/order-worker-74b878fd5b-ds9ms    Container image "graceful-order-worker:lab" already present on machine
+16m         Warning   Unhealthy           pod/order-worker-74b878fd5b-ds9ms    Readiness probe failed:
+16m         Warning   Unhealthy           pod/order-worker-6bc4d55776-776qk    Readiness probe errored: rpc error: code = Unknown desc = container not running (daecc49583391ace3e5a5da95546c047fc92df4ed854571af6c7a18654462ec6)
+14m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-74b878fd5b to 0 from 1
+14m         Normal    SuccessfulDelete    replicaset/order-worker-74b878fd5b   Deleted pod: order-worker-74b878fd5b-ds9ms
+14m         Normal    Killing             pod/order-worker-74b878fd5b-ds9ms    Stopping container order-worker
+14m         Warning   Unhealthy           pod/order-worker-74b878fd5b-ds9ms    Readiness probe errored: rpc error: code = Unknown desc = container not running (7c1fefc68c40e7882fd589ac07a6e97180802addb89b50dd0a80d5c7d868735a)
+10m         Normal    Pulled              pod/order-worker-69f4c5c6fd-hzxsc    Container image "graceful-order-worker:lab" already present on machine
+10m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-69f4c5c6fd to 1 from 0
+10m         Normal    SuccessfulCreate    replicaset/order-worker-69f4c5c6fd   Created pod: order-worker-69f4c5c6fd-hzxsc
+10m         Normal    Created             pod/order-worker-69f4c5c6fd-hzxsc    Created container order-worker
+10m         Normal    Scheduled           pod/order-worker-69f4c5c6fd-hzxsc    Successfully assigned graceful-shutdown/order-worker-69f4c5c6fd-hzxsc to docker-desktop
+10m         Normal    Started             pod/order-worker-69f4c5c6fd-hzxsc    Started container order-worker
+10m         Normal    SuccessfulDelete    replicaset/order-worker-69f4c5c6fd   Deleted pod: order-worker-69f4c5c6fd-hzxsc
+10m         Normal    Pulled              pod/order-worker-6f6fdbc47c-lzhx7    Container image "graceful-order-worker:lab" already present on machine
+10m         Warning   Unhealthy           pod/order-worker-69f4c5c6fd-hzxsc    Readiness probe errored: rpc error: code = Unknown desc = container not running (c6aca0aedd126436a60d6897efeb3b87462e4170383ff94c83686d231c5d6c31)
+10m         Normal    SuccessfulCreate    replicaset/order-worker-6f6fdbc47c   Created pod: order-worker-6f6fdbc47c-lzhx7
+10m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-6f6fdbc47c to 1 from 0
+10m         Normal    Scheduled           pod/order-worker-6f6fdbc47c-lzhx7    Successfully assigned graceful-shutdown/order-worker-6f6fdbc47c-lzhx7 to docker-desktop
+10m         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-69f4c5c6fd to 0 from 1
+10m         Normal    Created             pod/order-worker-6f6fdbc47c-lzhx7    Created container order-worker
+10m         Normal    Killing             pod/order-worker-69f4c5c6fd-hzxsc    Stopping container order-worker
+10m         Normal    Started             pod/order-worker-6f6fdbc47c-lzhx7    Started container order-worker
+31s         Normal    Killing             pod/order-worker-6f6fdbc47c-lzhx7    Stopping container order-worker
+31s         Normal    SuccessfulDelete    replicaset/order-worker-6f6fdbc47c   Deleted pod: order-worker-6f6fdbc47c-lzhx7
+31s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-6f6fdbc47c to 0 from 1
+29s         Normal    Scheduled           pod/order-worker-6b9657f77d-sv5wb    Successfully assigned graceful-shutdown/order-worker-6b9657f77d-sv5wb to docker-desktop
+29s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-6b9657f77d to 1 from 0
+29s         Normal    SuccessfulCreate    replicaset/order-worker-6b9657f77d   Created pod: order-worker-6b9657f77d-sv5wb
+28s         Normal    Created             pod/order-worker-6b9657f77d-sv5wb    Created container order-worker
+28s         Normal    Started             pod/order-worker-6b9657f77d-sv5wb    Started container order-worker
+28s         Normal    Pulled              pod/order-worker-6b9657f77d-sv5wb    Container image "graceful-order-worker:lab" already present on machine
+23s         Normal    Killing             pod/order-worker-6b9657f77d-sv5wb    Stopping container order-worker
+23s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-6b9657f77d to 0 from 1
+23s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-5946495964 to 1 from 0
+23s         Warning   Unhealthy           pod/order-worker-6b9657f77d-sv5wb    Readiness probe failed: OCI runtime exec failed: exec failed: unable to start container process: error executing setns process: exit status 1: unknown
+23s         Normal    SuccessfulDelete    replicaset/order-worker-6b9657f77d   Deleted pod: order-worker-6b9657f77d-sv5wb
+23s         Normal    SuccessfulCreate    replicaset/order-worker-5946495964   Created pod: order-worker-5946495964-k7npl
+23s         Normal    Scheduled           pod/order-worker-5946495964-k7npl    Successfully assigned graceful-shutdown/order-worker-5946495964-k7npl to docker-desktop
+22s         Normal    Started             pod/order-worker-5946495964-k7npl    Started container order-worker
+22s         Normal    Created             pod/order-worker-5946495964-k7npl    Created container order-worker
+22s         Normal    Pulled              pod/order-worker-5946495964-k7npl    Container image "graceful-order-worker:lab" already present on machine

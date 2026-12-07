@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-worker
+  namespace: graceful-shutdown
+spec:
+  # The runner starts one worker for each isolated experiment.
+  replicas: 0
+
+  selector:
+    matchLabels: {app: order-worker}
+
+  # Configure the rolling update strategy.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # Do not create additional surge replicas.
+      maxSurge: 0
+
+      # Allow one replica to become unavailable.
+      maxUnavailable: 1
+
+  template:
+    metadata:
+      labels: {app: order-worker}
+    spec:
+      # Allow 30 seconds for graceful termination.
+      terminationGracePeriodSeconds: 30
+
+      containers:
+        - name: order-worker
+          image: graceful-order-worker:lab
+          imagePullPolicy: Never
+
+          env:
+            - {name: RABBITMQ_HOST, value: rabbitmq}
+
+            # Read RabbitMQ credentials from a Kubernetes Secret.
+            - name: RABBITMQ_USER
+              valueFrom:
+                secretKeyRef: {name: lab-rabbitmq, key: username}
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: lab-rabbitmq, key: password}
+
+            # Configure the message queue and experiment variables.
+            - {name: QUEUE_NAME, value: lab-default}
+            - {name: AUTO_ACK, value: "false"}
+            - {name: GRACEFUL_SHUTDOWN, value: "true"}
+            - {name: TASK_SECONDS, value: "20"}
+            - {name: ALLOW_LAB_CRASH, value: "false"}
+
+          # Check whether the worker is ready.
+          readinessProbe:
+            exec:
+              command: [sh, -c, "test -f /tmp/worker-ready"]
+            periodSeconds: 1
+            failureThreshold: 2

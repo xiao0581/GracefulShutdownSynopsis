@@ -1,0 +1,11 @@
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+2026-12-03T07:21:01.2500829+00:00 pod=order-worker-745596d47c-gxhv7 instance=5ef3b024 EVENT=READY queue=lab-d-20261203-082058-3211da autoAck=False graceful=True taskSeconds=20
+2026-12-03T07:21:02.8547043+00:00 pod=order-worker-745596d47c-gxhv7 instance=5ef3b024 EVENT=START id=D-20261203-082058-3211da-target redelivered=false
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+2026-12-03T07:21:06.0626114+00:00 pod=order-worker-745596d47c-gxhv7 instance=5ef3b024 EVENT=SHUTDOWN_REQUESTED

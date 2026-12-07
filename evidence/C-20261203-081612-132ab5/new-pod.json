@@ -1,0 +1,244 @@
+﻿{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/restartedAt": "2026-12-03T08:16:20+01:00"
+        },
+        "creationTimestamp": "2026-12-03T07:16:20Z",
+        "generateName": "order-worker-5f445b45c9-",
+        "labels": {
+            "app": "order-worker",
+            "pod-template-hash": "5f445b45c9"
+        },
+        "name": "order-worker-5f445b45c9-4fglv",
+        "namespace": "graceful-shutdown",
+        "ownerReferences": [
+            {
+                "apiVersion": "apps/v1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "ReplicaSet",
+                "name": "order-worker-5f445b45c9",
+                "uid": "84b8749b-52b8-4dd9-807b-ab6c440107e5"
+            }
+        ],
+        "resourceVersion": "172200",
+        "uid": "7f3301da-d5d4-4ff5-bd81-ec1dcc153d08"
+    },
+    "spec": {
+        "containers": [
+            {
+                "env": [
+                    {
+                        "name": "RABBITMQ_HOST",
+                        "value": "rabbitmq"
+                    },
+                    {
+                        "name": "RABBITMQ_USER",
+                        "valueFrom": {
+                            "secretKeyRef": {
+                                "key": "username",
+                                "name": "lab-rabbitmq"
+                            }
+                        }
+                    },
+                    {
+                        "name": "RABBITMQ_PASSWORD",
+                        "valueFrom": {
+                            "secretKeyRef": {
+                                "key": "password",
+                                "name": "lab-rabbitmq"
+                            }
+                        }
+                    },
+                    {
+                        "name": "QUEUE_NAME",
+                        "value": "lab-c-20261203-081612-132ab5"
+                    },
+                    {
+                        "name": "AUTO_ACK",
+                        "value": "false"
+                    },
+                    {
+                        "name": "GRACEFUL_SHUTDOWN",
+                        "value": "true"
+                    },
+                    {
+                        "name": "TASK_SECONDS",
+                        "value": "20"
+                    },
+                    {
+                        "name": "ALLOW_LAB_CRASH",
+                        "value": "false"
+                    }
+                ],
+                "image": "graceful-order-worker:lab",
+                "imagePullPolicy": "Never",
+                "name": "order-worker",
+                "readinessProbe": {
+                    "exec": {
+                        "command": [
+                            "sh",
+                            "-c",
+                            "test -f /tmp/worker-ready"
+                        ]
+                    },
+                    "failureThreshold": 2,
+                    "periodSeconds": 1,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 1
+                },
+                "resources": {},
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                    {
+                        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                        "name": "kube-api-access-84pjj",
+                        "readOnly": true
+                    }
+                ]
+            }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "docker-desktop",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ],
+        "volumes": [
+            {
+                "name": "kube-api-access-84pjj",
+                "projected": {
+                    "defaultMode": 420,
+                    "sources": [
+                        {
+                            "serviceAccountToken": {
+                                "expirationSeconds": 3607,
+                                "path": "token"
+                            }
+                        },
+                        {
+                            "configMap": {
+                                "items": [
+                                    {
+                                        "key": "ca.crt",
+                                        "path": "ca.crt"
+                                    }
+                                ],
+                                "name": "kube-root-ca.crt"
+                            }
+                        },
+                        {
+                            "downwardAPI": {
+                                "items": [
+                                    {
+                                        "fieldRef": {
+                                            "apiVersion": "v1",
+                                            "fieldPath": "metadata.namespace"
+                                        },
+                                        "path": "namespace"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-03T07:16:20Z",
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-03T07:16:20Z",
+                "status": "True",
+                "type": "Initialized"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-03T07:16:21Z",
+                "status": "True",
+                "type": "Ready"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-03T07:16:21Z",
+                "status": "True",
+                "type": "ContainersReady"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-03T07:16:20Z",
+                "status": "True",
+                "type": "PodScheduled"
+            }
+        ],
+        "containerStatuses": [
+            {
+                "containerID": "docker://2e5955eab03a2d88af97d87603c73d8dc29dd5f24149ad77c7d5c0b0755a74e8",
+                "image": "graceful-order-worker:lab",
+                "imageID": "docker-pullable://graceful-order-worker@sha256:1ee39fa1421fd26d46dd18c7d06293ecc38692c51399058aaaf765d52518ed0e",
+                "lastState": {},
+                "name": "order-worker",
+                "ready": true,
+                "restartCount": 0,
+                "started": true,
+                "state": {
+                    "running": {
+                        "startedAt": "2026-12-03T07:16:20Z"
+                    }
+                },
+                "volumeMounts": [
+                    {
+                        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                        "name": "kube-api-access-84pjj",
+                        "readOnly": true,
+                        "recursiveReadOnly": "Disabled"
+                    }
+                ]
+            }
+        ],
+        "hostIP": "192.168.65.3",
+        "hostIPs": [
+            {
+                "ip": "192.168.65.3"
+            }
+        ],
+        "phase": "Running",
+        "podIP": "10.1.0.41",
+        "podIPs": [
+            {
+                "ip": "10.1.0.41"
+            }
+        ],
+        "qosClass": "BestEffort",
+        "startTime": "2026-12-03T07:16:20Z"
+    }
+}

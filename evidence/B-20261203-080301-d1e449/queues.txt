@@ -1,0 +1,7 @@
+﻿Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages_ready	messages_unacknowledged
+lab-a-20261202-092238-398630	0	0
+lab-b-20261203-080301-d1e449	0	0
+lab-a-20261202-090635-f22199	0	0
+lab-a-20261202-091215-d1de8d	0	0

@@ -1,0 +1,2 @@
+﻿"scenario","runId","autoAck","graceful","graceSeconds","published","oldTargetCompleted","newTargetCompleted","targetLost","targetRedelivered","controlCompleted","queueEmpty","shutdownMarker","exitMarker","forcedCrashMarker","secondsBeforeShutdown","targetCompletionSeconds","observedShutdownSeconds","result","notes"
+"E","20261203-082534-53f138","false","true","30","2","False","True","False","True","True","True","False","False","True","3.66","26.425",,"PASS","Observed evidence matches the hypothesis."

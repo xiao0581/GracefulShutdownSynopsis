@@ -1,0 +1,20 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                               MESSAGE
+51s         Normal    SuccessfulDelete    replicaset/order-worker-5946495964   Deleted pod: order-worker-5946495964-k7npl
+51s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-5946495964 to 0 from 1
+51s         Normal    Killing             pod/order-worker-5946495964-k7npl    Stopping container order-worker
+50s         Warning   Unhealthy           pod/order-worker-5946495964-k7npl    Readiness probe errored: rpc error: code = Unknown desc = container not running (9c9d48ef5b522622b3d1f695ab8811a43cc1d93853293b2de85657eaddc3eedb)
+48s         Normal    Created             pod/order-worker-86689bfcdf-bzv6s    Created container order-worker
+48s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-86689bfcdf to 1 from 0
+48s         Normal    SuccessfulCreate    replicaset/order-worker-86689bfcdf   Created pod: order-worker-86689bfcdf-bzv6s
+48s         Normal    Started             pod/order-worker-86689bfcdf-bzv6s    Started container order-worker
+48s         Normal    Scheduled           pod/order-worker-86689bfcdf-bzv6s    Successfully assigned graceful-shutdown/order-worker-86689bfcdf-bzv6s to docker-desktop
+48s         Normal    Pulled              pod/order-worker-86689bfcdf-bzv6s    Container image "graceful-order-worker:lab" already present on machine
+42s         Normal    Killing             pod/order-worker-86689bfcdf-bzv6s    Stopping container order-worker
+42s         Normal    SuccessfulCreate    replicaset/order-worker-7888cffc67   Created pod: order-worker-7888cffc67-dwv9d
+42s         Normal    SuccessfulDelete    replicaset/order-worker-86689bfcdf   Deleted pod: order-worker-86689bfcdf-bzv6s
+42s         Normal    Scheduled           pod/order-worker-7888cffc67-dwv9d    Successfully assigned graceful-shutdown/order-worker-7888cffc67-dwv9d to docker-desktop
+42s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled down replica set order-worker-86689bfcdf to 0 from 1
+42s         Normal    ScalingReplicaSet   deployment/order-worker              Scaled up replica set order-worker-7888cffc67 to 1 from 0
+41s         Normal    Started             pod/order-worker-7888cffc67-dwv9d    Started container order-worker
+41s         Normal    Created             pod/order-worker-7888cffc67-dwv9d    Created container order-worker
+41s         Normal    Pulled              pod/order-worker-7888cffc67-dwv9d    Container image "graceful-order-worker:lab" already present on machine

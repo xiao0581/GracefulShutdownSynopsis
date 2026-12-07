@@ -1,0 +1,36 @@
+{
+    "spec":  {
+                 "template":  {
+                                  "spec":  {
+                                               "containers":  [
+                                                                  {
+                                                                      "name":  "order-worker",
+                                                                      "env":  [
+                                                                                  {
+                                                                                      "value":  "lab-c-20261203-081612-132ab5",
+                                                                                      "name":  "QUEUE_NAME"
+                                                                                  },
+                                                                                  {
+                                                                                      "value":  "false",
+                                                                                      "name":  "AUTO_ACK"
+                                                                                  },
+                                                                                  {
+                                                                                      "value":  "true",
+                                                                                      "name":  "GRACEFUL_SHUTDOWN"
+                                                                                  },
+                                                                                  {
+                                                                                      "value":  "20",
+                                                                                      "name":  "TASK_SECONDS"
+                                                                                  },
+                                                                                  {
+                                                                                      "value":  "false",
+                                                                                      "name":  "ALLOW_LAB_CRASH"
+                                                                                  }
+                                                                              ]
+                                                                  }
+                                                              ],
+                                               "terminationGracePeriodSeconds":  30
+                                           }
+                              }
+             }
+}

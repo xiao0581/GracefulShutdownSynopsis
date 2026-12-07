@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-api
+  namespace: graceful-shutdown
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: order-api}
+  template:
+    metadata:
+      labels: {app: order-api}
+    spec:
+      containers:
+        - name: order-api
+          image: graceful-order-api:lab
+          imagePullPolicy: Never
+          ports:
+            - {containerPort: 8080}
+          env:
+            - {name: RABBITMQ_HOST, value: rabbitmq}
+            - name: RABBITMQ_USER
+              valueFrom:
+                secretKeyRef: {name: lab-rabbitmq, key: username}
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: lab-rabbitmq, key: password}
+            - {name: ASPNETCORE_HTTP_PORTS, value: "8080"}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-api
+  namespace: graceful-shutdown
+spec:
+  selector: {app: order-api}
+  ports:
+    - {port: 8080, targetPort: 8080}

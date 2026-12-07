@@ -1,0 +1,6 @@
+﻿"scenario","runId","autoAck","graceful","graceSeconds","published","oldTargetCompleted","newTargetCompleted","targetLost","targetRedelivered","controlCompleted","queueEmpty","shutdownMarker","exitMarker","forcedCrashMarker","secondsBeforeShutdown","targetCompletionSeconds","observedShutdownSeconds","result","notes"
+"A","20261202-092238-398630","true","false","30","2","False","False","True","False","True","True","True","True","False","3.602",,"0.006","PASS","Observed evidence matches the hypothesis."
+"B","20261203-080301-d1e449","false","false","30","2","False","True","False","True","True","True","True","True","False","3.62","24.636","0.007","PASS","Observed evidence matches the hypothesis."
+"C","20261203-081612-132ab5","false","true","30","2","True","False","False","False","True","True","True","True","False","3.245","20","16.761","PASS","Observed evidence matches the hypothesis."
+"D","20261203-082058-3211da","false","true","5","2","False","True","False","True","True","True","True","False","False","3.208","44.084",,"PASS","Observed evidence matches the hypothesis."
+"E","20261203-082534-53f138","false","true","30","2","False","True","False","True","True","True","False","False","True","3.66","26.425",,"PASS","Observed evidence matches the hypothesis."

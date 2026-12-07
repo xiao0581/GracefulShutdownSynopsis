@@ -1,0 +1,24 @@
+﻿info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+2026-12-03T07:25:36.9236444+00:00 pod=order-worker-7f47fc7d9c-cmbc2 instance=45afd935 EVENT=READY queue=lab-e-20261203-082534-53f138 autoAck=False graceful=True taskSeconds=20
+2026-12-03T07:25:37.9224324+00:00 pod=order-worker-7f47fc7d9c-cmbc2 instance=45afd935 EVENT=START id=E-20261203-082534-53f138-target redelivered=false
+2026-12-03T07:25:41.5823179+00:00 pod=order-worker-7f47fc7d9c-cmbc2 instance=45afd935 EVENT=FORCED_CRASH
+Process terminated. Intentional local lab crash (experiment E).
+   at System.Environment.FailFast(System.String)
+   at OrderWorker+<MonitorCrashAsync>d__13.MoveNext()
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[OrderWorker+<MonitorCrashAsync>d__13, OrderWorker, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]].ExecutionContextCallback(System.Object)
+   at System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[OrderWorker+<MonitorCrashAsync>d__13, OrderWorker, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]].MoveNext(System.Threading.Thread)
+   at System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[OrderWorker+<MonitorCrashAsync>d__13, OrderWorker, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]].MoveNext()
+   at System.Threading.Tasks.AwaitTaskContinuation.RunOrScheduleAction(System.Runtime.CompilerServices.IAsyncStateMachineBox, Boolean)
+   at System.Threading.Tasks.Task.RunContinuations(System.Object)
+   at System.Threading.Tasks.Task.TrySetResult()
+   at System.Threading.Tasks.Task+DelayPromise.CompleteTimedOut()
+   at System.Threading.TimerQueueTimer.Fire(Boolean)
+   at System.Threading.TimerQueue.FireNextTimers()
+   at System.Threading.ThreadPoolWorkQueue.Dispatch()
+   at System.Threading.PortableThreadPool+WorkerThread.WorkerThreadStart()
